@@ -13,6 +13,11 @@ updates:
     groups:
       angular:
         patterns: ['@angular/*', '@angular-devkit/*']
+    ignore:
+      # Chaque version d'Angular impose sa version majeure de TypeScript :
+      # on ne monte TypeScript qu'en même temps qu'Angular (ng update).
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

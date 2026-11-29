@@ -1,5 +1,8 @@
 # KYC Review Copilot
 
+[![CI](https://github.com/MouddenAchraf/kyc-review-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/MouddenAchraf/kyc-review-copilot/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/MouddenAchraf/kyc-review-copilot/actions/workflows/codeql.yml/badge.svg)](https://github.com/MouddenAchraf/kyc-review-copilot/actions/workflows/codeql.yml)
+
 Assistant IA d'aide à la revue de dossiers KYC (Know Your Customer), construit avec **Java Spring Boot**, **Angular** et l'**API Claude**.
 
 > ⚠️ Projet de démonstration. **Toutes les données sont fictives** : aucune vraie personne, aucune donnée d'un établissement réel.

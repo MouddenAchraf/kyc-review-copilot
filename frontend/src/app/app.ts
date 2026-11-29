@@ -1,24 +1,19 @@
 import { Component, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { catchError, of } from 'rxjs';
 
-interface Ping {
-  status: string;
-  app: string;
-}
+import { DossiersService } from './dossiers.service';
 
 @Component({
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
-  private readonly http = inject(HttpClient);
+  private readonly service = inject(DossiersService);
 
-  /** Appelle le back au démarrage : "ok" si les deux parlent bien ensemble. */
-  protected readonly backend = toSignal(
-    this.http.get<Ping>('/api/ping').pipe(catchError(() => of(null))),
-    { initialValue: undefined },
-  );
+  /** Indique si les documents sont lus par Claude ou par le mode démo (sans IA). */
+  protected readonly mode = toSignal(this.service.modeExtraction().pipe(catchError(() => of(null))));
 }

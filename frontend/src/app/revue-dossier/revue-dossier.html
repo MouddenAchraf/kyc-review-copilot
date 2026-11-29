@@ -1,0 +1,181 @@
+<p><a routerLink="/">← Tous les dossiers</a></p>
+<h1>Dossier {{ id() }}</h1>
+
+@if (chargement()) {
+  <section class="carte" aria-live="polite">Lecture des documents et contrôles en cours…</section>
+}
+
+@if (erreur(); as message) {
+  <section class="carte erreur" role="alert">
+    <p>{{ message }}</p>
+    <button (click)="lancerAnalyse()">Réessayer</button>
+  </section>
+}
+
+@if (analyse(); as a) {
+  <section class="carte synthese">
+    <div>
+      <div class="etiquette">Niveau de risque</div>
+      <span class="badge grand" [class]="a.score.niveau">{{ libelles[a.score.niveau] }}</span>
+      <span class="points">{{ a.score.points }} points</span>
+    </div>
+    <div>
+      <div class="etiquette">Recommandation de l'outil</div>
+      <span class="badge grand" [class]="a.score.recommandation">{{ libelles[a.score.recommandation] }}</span>
+    </div>
+    <div>
+      <div class="etiquette">Revue au</div>
+      <strong>{{ a.dateRevue }}</strong>
+    </div>
+  </section>
+
+  <div class="colonnes">
+    <div>
+      <section class="carte">
+        <h2>Alertes ({{ a.alertes.length }})</h2>
+        @for (alerte of a.alertes; track alerte.code) {
+          <article class="alerte">
+            <span class="badge" [class]="alerte.gravite">{{ libelles[alerte.gravite] }}</span>
+            <div>
+              <strong>{{ alerte.message }}</strong>
+              <div class="preuve">{{ alerte.preuve }}</div>
+            </div>
+          </article>
+        } @empty {
+          <p>Aucune incohérence détectée.</p>
+        }
+      </section>
+
+      <section class="carte">
+        <h2>Comparaison des informations</h2>
+        <div class="tableau-defilant">
+          <table>
+            <thead>
+              <tr>
+                <th>Champ</th>
+                <th>Déclaré</th>
+                <th>Pièce d'identité</th>
+                <th>Justificatif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Nom</th>
+                <td>{{ a.formulaire.prenom }} {{ a.formulaire.nom }}</td>
+                <td [class.ecart]="!identique(a.pieceIdentite.nom, a.formulaire.nom)">
+                  {{ a.pieceIdentite.prenom }} {{ a.pieceIdentite.nom }}
+                </td>
+                <td [class.ecart]="!identique(a.justificatifDomicile.titulaire, a.formulaire.prenom + ' ' + a.formulaire.nom)
+                                   && !identique(a.justificatifDomicile.titulaire, a.formulaire.nom + ' ' + a.formulaire.prenom)">
+                  {{ a.justificatifDomicile.titulaire }}
+                </td>
+              </tr>
+              <tr>
+                <th>Date de naissance</th>
+                <td>{{ a.formulaire.dateNaissance }}</td>
+                <td [class.ecart]="a.pieceIdentite.dateNaissance !== a.formulaire.dateNaissance">
+                  {{ a.pieceIdentite.dateNaissance }}
+                </td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th>Adresse</th>
+                <td>{{ a.formulaire.adresse.rue }}, {{ a.formulaire.adresse.codePostal }} {{ a.formulaire.adresse.ville }}</td>
+                <td>—</td>
+                <td [class.ecart]="!identique(a.justificatifDomicile.rue + ' ' + a.justificatifDomicile.codePostal + ' ' + a.justificatifDomicile.ville,
+                                             a.formulaire.adresse.rue + ' ' + a.formulaire.adresse.codePostal + ' ' + a.formulaire.adresse.ville)">
+                  {{ a.justificatifDomicile.rue }}, {{ a.justificatifDomicile.codePostal }} {{ a.justificatifDomicile.ville }}
+                </td>
+              </tr>
+              <tr>
+                <th>Validité</th>
+                <td>—</td>
+                <td>Expire le {{ a.pieceIdentite.dateExpiration }}</td>
+                <td>Émis le {{ a.justificatifDomicile.dateEmission }}</td>
+              </tr>
+              <tr>
+                <th>Profil</th>
+                <td colspan="3">
+                  {{ a.formulaire.profession }} · {{ a.formulaire.revenusAnnuelsEuros }} € / an · fonds :
+                  {{ a.formulaire.origineDesFonds }}
+                  @if (a.formulaire.personnePolitiquementExposee) {
+                    · <span class="badge CRITIQUE">PPE</span>
+                  }
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="carte">
+        <h2>Détail du score</h2>
+        <table>
+          <tbody>
+            @for (f of a.score.facteurs; track $index) {
+              <tr>
+                <td>{{ f.libelle }}</td>
+                <td class="nombre">+{{ f.points }}</td>
+              </tr>
+            } @empty {
+              <tr><td>Aucun facteur de risque.</td><td class="nombre">0</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div>
+      <section class="carte">
+        <h2>Documents</h2>
+        <img class="piece" [src]="urlPiece()" alt="Pièce d'identité fictive du dossier {{ id() }}" />
+        <p><a [href]="urlJustificatif()" target="_blank" rel="noopener">Ouvrir le justificatif de domicile (PDF)</a></p>
+      </section>
+
+      <section class="carte">
+        <h2>Décision de l'analyste</h2>
+        <div class="choix" role="radiogroup" aria-label="Décision">
+          @for (c of choix; track c) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="decisionChoisie() === c"
+              [class.selectionne]="decisionChoisie() === c"
+              (click)="decisionChoisie.set(c)"
+            >
+              {{ libelles[c] }}
+            </button>
+          }
+        </div>
+        <label for="commentaire">
+          Commentaire
+          @if (commentaireObligatoire()) {
+            <span class="obligatoire">(obligatoire : tu t'écartes de la recommandation)</span>
+          }
+        </label>
+        <textarea
+          id="commentaire"
+          rows="3"
+          [value]="commentaire()"
+          (input)="commentaire.set($any($event.target).value)"
+        ></textarea>
+        <button class="principal" [disabled]="!peutEnregistrer()" (click)="enregistrer()">Enregistrer la décision</button>
+
+        @if (historique().length > 0) {
+          <h3>Historique</h3>
+          <ul class="historique">
+            @for (d of historique(); track d.horodatage) {
+              <li>
+                <span class="badge" [class]="d.decision">{{ libelles[d.decision] }}</span>
+                <small>{{ d.horodatage | date: 'dd/MM/yyyy HH:mm' }}</small>
+                @if (d.commentaire) {
+                  <div>{{ d.commentaire }}</div>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  </div>
+}

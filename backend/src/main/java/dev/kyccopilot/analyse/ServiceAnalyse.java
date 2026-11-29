@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -35,9 +36,16 @@ public class ServiceAnalyse {
     private final Path dossiers;
     private final LocalDate dateRevue;
 
+    // Le chemin arrive en String : Spring convertirait un Path comme une "ressource",
+    // et refuse alors les chemins relatifs comme ../dataset.
+    @Autowired
     public ServiceAnalyse(ExtracteurDocuments extracteur,
-            @Value("${kyc.dataset.chemin}") Path dataset,
+            @Value("${kyc.dataset.chemin}") String dataset,
             @Value("${kyc.date-revue}") LocalDate dateRevue) {
+        this(extracteur, Path.of(dataset), dateRevue);
+    }
+
+    public ServiceAnalyse(ExtracteurDocuments extracteur, Path dataset, LocalDate dateRevue) {
         this.extracteur = extracteur;
         this.dossiers = dataset.resolve("dossiers");
         this.dateRevue = dateRevue;
@@ -54,11 +62,17 @@ public class ServiceAnalyse {
         }
     }
 
-    public AnalyseDossier analyser(String dossierId) {
-        if (!ID_VALIDE.matcher(dossierId).matches() || !Files.isDirectory(dossiers.resolve(dossierId))) {
-            throw new DossierInconnuException(dossierId);
+    /** Renvoie le contenu d'un document du dossier (pour l'afficher à côté des données extraites). */
+    public byte[] document(String dossierId, String fichier) {
+        try {
+            return Files.readAllBytes(repertoire(dossierId).resolve(fichier));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
-        Path rep = dossiers.resolve(dossierId);
+    }
+
+    public AnalyseDossier analyser(String dossierId) {
+        Path rep = repertoire(dossierId);
         try {
             var formulaire = json.readValue(rep.resolve("formulaire.json").toFile(), FormulaireClient.class);
             var piece = extracteur.lirePieceIdentite(Files.readAllBytes(rep.resolve("piece-identite.png")));
@@ -70,5 +84,13 @@ public class ServiceAnalyse {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    private Path repertoire(String dossierId) {
+        if (dossierId == null || !ID_VALIDE.matcher(dossierId).matches()
+                || !Files.isDirectory(dossiers.resolve(dossierId))) {
+            throw new DossierInconnuException(dossierId);
+        }
+        return dossiers.resolve(dossierId);
     }
 }

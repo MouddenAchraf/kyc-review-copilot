@@ -12,6 +12,10 @@ management:
         include: health,info
 
 kyc:
+  extraction:
+    # "claude" : les documents sont lus par l'IA (clé ANTHROPIC_API_KEY requise).
+    # "demo"   : renvoie la vérité terrain, sans IA ni réseau (pour développer le front).
+    mode: ${KYC_EXTRACTION_MODE:claude}
   claude:
     # Modèle et niveau d'effort utilisés pour lire les documents.
     # Recopier un document est une tâche simple : un effort "low" suffit et coûte moins cher.

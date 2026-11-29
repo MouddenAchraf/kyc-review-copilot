@@ -1,0 +1,18 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Secrets : la clé API Claude ne doit JAMAIS être commitée
+.env
+*.env.local

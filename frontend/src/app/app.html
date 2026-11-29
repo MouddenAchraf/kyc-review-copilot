@@ -1,0 +1,16 @@
+<main>
+  <h1>KYC Review Copilot</h1>
+  <p class="subtitle">Assistant IA d'aide à la revue de dossiers KYC. Données 100 % fictives.</p>
+
+  @switch (backend()) {
+    @case (undefined) {
+      <p class="status">Connexion au back…</p>
+    }
+    @case (null) {
+      <p class="status ko">Back injoignable. Lance <code>./mvnw spring-boot:run</code> dans <code>backend/</code>.</p>
+    }
+    @default {
+      <p class="status ok">Back connecté : {{ backend()?.status }}</p>
+    }
+  }
+</main>

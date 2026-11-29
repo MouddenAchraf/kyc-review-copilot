@@ -1,0 +1,16 @@
+{
+  "nom" : "BERNARD",
+  "prenom" : "Mehdi",
+  "dateNaissance" : "1947-05-07",
+  "nationalite" : "Portugaise",
+  "adresse" : {
+    "rue" : "95 Boulevard d'Argenteuil",
+    "codePostal" : "13006",
+    "ville" : "Marseille",
+    "pays" : "France"
+  },
+  "profession" : "Retraité",
+  "revenusAnnuelsEuros" : 32900,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

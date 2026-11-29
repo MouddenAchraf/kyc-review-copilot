@@ -1,0 +1,16 @@
+{
+  "nom" : "MOREAU",
+  "prenom" : "Nicolas",
+  "dateNaissance" : "1976-04-17",
+  "nationalite" : "Italienne",
+  "adresse" : {
+    "rue" : "71 Impasse de l'Odéon",
+    "codePostal" : "33000",
+    "ville" : "Bordeaux",
+    "pays" : "France"
+  },
+  "profession" : "Commercial",
+  "revenusAnnuelsEuros" : 40100,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

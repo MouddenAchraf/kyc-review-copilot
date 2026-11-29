@@ -1,0 +1,16 @@
+{
+  "nom" : "FOURNIER",
+  "prenom" : "Nicolas",
+  "dateNaissance" : "2002-04-19",
+  "nationalite" : "Portugaise",
+  "adresse" : {
+    "rue" : "21 Avenue Monsieur-le-Prince",
+    "codePostal" : "33000",
+    "ville" : "Bordeaux",
+    "pays" : "France"
+  },
+  "profession" : "Étudiant",
+  "revenusAnnuelsEuros" : 5900,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

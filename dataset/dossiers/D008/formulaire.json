@@ -1,0 +1,16 @@
+{
+  "nom" : "MOREL",
+  "prenom" : "Camille",
+  "dateNaissance" : "1950-09-14",
+  "nationalite" : "Marocaine",
+  "adresse" : {
+    "rue" : "120 Boulevard de Rivoli",
+    "codePostal" : "35000",
+    "ville" : "Rennes",
+    "pays" : "France"
+  },
+  "profession" : "Retraité",
+  "revenusAnnuelsEuros" : 20900,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

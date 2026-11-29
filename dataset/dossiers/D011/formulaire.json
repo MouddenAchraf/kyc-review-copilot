@@ -1,0 +1,16 @@
+{
+  "nom" : "DUBOIS",
+  "prenom" : "Mehdi",
+  "dateNaissance" : "2007-10-27",
+  "nationalite" : "Belge",
+  "adresse" : {
+    "rue" : "48 Impasse Pierre Charron",
+    "codePostal" : "21000",
+    "ville" : "Dijon",
+    "pays" : "France"
+  },
+  "profession" : "Étudiant",
+  "revenusAnnuelsEuros" : 1100,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

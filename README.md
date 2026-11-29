@@ -45,10 +45,14 @@ npm start
 
 La page d'accueil affiche « Back connecté : ok » quand les deux parties communiquent.
 
+## Les données
+
+Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs générés par le code (`backend/src/main/java/dev/kyccopilot/dataset`). Certains contiennent volontairement une anomalie, et `verite-terrain.json` donne la bonne réponse pour chacun : c'est ce qui permettra de **mesurer** la qualité de l'assistant, au lieu de juste le croire.
+
 ## Feuille de route
 
 - [x] Étape 0 : squelette (back Spring Boot, front Angular)
-- [ ] Étape 1 : générateur de dossiers fictifs (avec anomalies volontaires) et modèle de données
+- [x] Étape 1 : générateur de dossiers fictifs (avec anomalies volontaires) et modèle de données
 - [ ] Étape 2 : extraction avec Claude
 - [ ] Étape 3 : contrôles de cohérence et scoring
 - [ ] Étape 4 : synthèse et écran de revue

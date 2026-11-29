@@ -1,0 +1,16 @@
+{
+  "nom" : "DURAND",
+  "prenom" : "Sarah",
+  "dateNaissance" : "1991-12-29",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "77 Boulevard de Richelieu",
+    "codePostal" : "67000",
+    "ville" : "Strasbourg",
+    "pays" : "France"
+  },
+  "profession" : "Développeur informatique",
+  "revenusAnnuelsEuros" : 60100,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

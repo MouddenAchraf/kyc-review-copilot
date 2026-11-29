@@ -1,0 +1,16 @@
+{
+  "nom" : "PETIT",
+  "prenom" : "Paul",
+  "dateNaissance" : "2000-10-09",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "73 Rue du Chat-qui-Pêche",
+    "codePostal" : "69003",
+    "ville" : "Lyon",
+    "pays" : "France"
+  },
+  "profession" : "Comptable",
+  "revenusAnnuelsEuros" : 36100,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

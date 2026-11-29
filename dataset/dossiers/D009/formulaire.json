@@ -1,0 +1,16 @@
+{
+  "nom" : "FOURNIER",
+  "prenom" : "Emma",
+  "dateNaissance" : "1979-04-30",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "132 Boulevard de Paris",
+    "codePostal" : "33000",
+    "ville" : "Bordeaux",
+    "pays" : "France"
+  },
+  "profession" : "Médecin généraliste",
+  "revenusAnnuelsEuros" : 73900,
+  "origineDesFonds" : "Vente d'un bien immobilier",
+  "personnePolitiquementExposee" : false
+}

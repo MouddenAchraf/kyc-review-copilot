@@ -1,0 +1,16 @@
+{
+  "nom" : "MOREL",
+  "prenom" : "Léa",
+  "dateNaissance" : "1955-07-19",
+  "nationalite" : "Italienne",
+  "adresse" : {
+    "rue" : "68 Rue Montorgueil",
+    "codePostal" : "34000",
+    "ville" : "Montpellier",
+    "pays" : "France"
+  },
+  "profession" : "Retraité",
+  "revenusAnnuelsEuros" : 30900,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : true
+}

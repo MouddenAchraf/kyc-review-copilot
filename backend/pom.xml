@@ -19,6 +19,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <datafaker.version>2.7.0</datafaker.version>
+        <pdfbox.version>3.0.7</pdfbox.version>
     </properties>
 
     <dependencies>
@@ -34,6 +36,18 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        <!-- Générateur de dossiers fictifs -->
+        <dependency>
+            <groupId>net.datafaker</groupId>
+            <artifactId>datafaker</artifactId>
+            <version>${datafaker.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -46,6 +60,17 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- ./mvnw compile exec:java  =>  génère le jeu de dossiers fictifs dans ../dataset -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>dev.kyccopilot.dataset.GenerateurDatasetCli</mainClass>
+                    <arguments>
+                        <argument>../dataset</argument>
+                    </arguments>
+                </configuration>
             </plugin>
         </plugins>
     </build>

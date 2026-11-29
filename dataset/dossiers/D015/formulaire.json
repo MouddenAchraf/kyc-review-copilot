@@ -1,0 +1,16 @@
+{
+  "nom" : "VINCENT",
+  "prenom" : "Pierre",
+  "dateNaissance" : "1942-03-11",
+  "nationalite" : "Portugaise",
+  "adresse" : {
+    "rue" : "52 Quai Du Sommerard",
+    "codePostal" : "35000",
+    "ville" : "Rennes",
+    "pays" : "France"
+  },
+  "profession" : "Retraité",
+  "revenusAnnuelsEuros" : 30300,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

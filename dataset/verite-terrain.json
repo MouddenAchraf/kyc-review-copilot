@@ -1,0 +1,501 @@
+[ {
+  "dossierId" : "D001",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "9RYZLSC20",
+    "nom" : "MOREAU",
+    "prenom" : "Nicolas",
+    "dateNaissance" : "1976-04-17",
+    "nationalite" : "Italienne",
+    "dateDelivrance" : "2022-07-11",
+    "dateExpiration" : "2032-07-11"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Nicolas MOREAU",
+    "adresse" : {
+      "rue" : "71 Impasse de l'Odéon",
+      "codePostal" : "33000",
+      "ville" : "Bordeaux",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-16",
+    "montantTtc" : "104,74 €"
+  }
+}, {
+  "dossierId" : "D002",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "R3W33F2NS",
+    "nom" : "DURAND",
+    "prenom" : "Sarah",
+    "dateNaissance" : "1991-12-29",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2021-05-16",
+    "dateExpiration" : "2031-05-16"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Sarah DURAND",
+    "adresse" : {
+      "rue" : "77 Boulevard de Richelieu",
+      "codePostal" : "67000",
+      "ville" : "Strasbourg",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-27",
+    "montantTtc" : "45,44 €"
+  }
+}, {
+  "dossierId" : "D003",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "UWN774RV4",
+    "nom" : "FRANCOIS",
+    "prenom" : "Nathan",
+    "dateNaissance" : "1973-06-14",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2021-04-20",
+    "dateExpiration" : "2031-04-20"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Électricité Horizon (société fictive)",
+    "titulaire" : "Nathan FRANCOIS",
+    "adresse" : {
+      "rue" : "121 Quai Charlemagne",
+      "codePostal" : "13006",
+      "ville" : "Marseille",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-16",
+    "montantTtc" : "143,87 €"
+  }
+}, {
+  "dossierId" : "D004",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "455U44DCZ",
+    "nom" : "BENALI",
+    "prenom" : "Lucas",
+    "dateNaissance" : "1968-10-29",
+    "nationalite" : "Italienne",
+    "dateDelivrance" : "2017-12-07",
+    "dateExpiration" : "2027-12-07"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Eau Claire Services (société fictive)",
+    "titulaire" : "Lucas BENALI",
+    "adresse" : {
+      "rue" : "27 Quai du Dahomey",
+      "codePostal" : "34000",
+      "ville" : "Montpellier",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-17",
+    "montantTtc" : "157,28 €"
+  }
+}, {
+  "dossierId" : "D005",
+  "anomalies" : [ "REVENUS_INCOHERENTS" ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "PJURAJEX5",
+    "nom" : "THOMAS",
+    "prenom" : "Nathan",
+    "dateNaissance" : "1980-07-22",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2024-08-10",
+    "dateExpiration" : "2034-08-10"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Eau Claire Services (société fictive)",
+    "titulaire" : "Nathan THOMAS",
+    "adresse" : {
+      "rue" : "73 Impasse de Vaugirard",
+      "codePostal" : "59000",
+      "ville" : "Lille",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-26",
+    "montantTtc" : "83,83 €"
+  }
+}, {
+  "dossierId" : "D006",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "CMS4BKG12",
+    "nom" : "FOURNIER",
+    "prenom" : "Nicolas",
+    "dateNaissance" : "2002-04-19",
+    "nationalite" : "Portugaise",
+    "dateDelivrance" : "2025-01-09",
+    "dateExpiration" : "2035-01-09"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Nicolas FOURNIER",
+    "adresse" : {
+      "rue" : "21 Avenue Monsieur-le-Prince",
+      "codePostal" : "33000",
+      "ville" : "Bordeaux",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-03",
+    "montantTtc" : "73,22 €"
+  }
+}, {
+  "dossierId" : "D007",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "0BVVRS0UT",
+    "nom" : "SIMON",
+    "prenom" : "Paul",
+    "dateNaissance" : "1994-11-25",
+    "nationalite" : "Portugaise",
+    "dateDelivrance" : "2019-07-22",
+    "dateExpiration" : "2029-07-22"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Électricité Horizon (société fictive)",
+    "titulaire" : "Paul SIMON",
+    "adresse" : {
+      "rue" : "52 Impasse d'Argenteuil",
+      "codePostal" : "06000",
+      "ville" : "Nice",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-05",
+    "montantTtc" : "67,07 €"
+  }
+}, {
+  "dossierId" : "D008",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "R10ZZWH1B",
+    "nom" : "MOREL",
+    "prenom" : "Camille",
+    "dateNaissance" : "1950-09-14",
+    "nationalite" : "Marocaine",
+    "dateDelivrance" : "2025-03-22",
+    "dateExpiration" : "2035-03-22"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Camille MOREL",
+    "adresse" : {
+      "rue" : "120 Boulevard de Rivoli",
+      "codePostal" : "35000",
+      "ville" : "Rennes",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-22",
+    "montantTtc" : "87,67 €"
+  }
+}, {
+  "dossierId" : "D009",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "NDFSVVJYG",
+    "nom" : "FOURNIER",
+    "prenom" : "Emma",
+    "dateNaissance" : "1979-04-30",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2025-01-12",
+    "dateExpiration" : "2035-01-12"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Emma FOURNIER",
+    "adresse" : {
+      "rue" : "132 Boulevard de Paris",
+      "codePostal" : "33000",
+      "ville" : "Bordeaux",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-17",
+    "montantTtc" : "50,41 €"
+  }
+}, {
+  "dossierId" : "D010",
+  "anomalies" : [ "ADRESSE_DIFFERENTE" ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "8ABHUNSTN",
+    "nom" : "MARTIN",
+    "prenom" : "Julien",
+    "dateNaissance" : "1965-06-29",
+    "nationalite" : "Marocaine",
+    "dateDelivrance" : "2021-05-20",
+    "dateExpiration" : "2031-05-20"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Julien MARTIN",
+    "adresse" : {
+      "rue" : "61 Rue de la Chaussée-d'Antin",
+      "codePostal" : "44000",
+      "ville" : "Nantes",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-26",
+    "montantTtc" : "92,68 €"
+  }
+}, {
+  "dossierId" : "D011",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "2FMRZCM0H",
+    "nom" : "DUBOIS",
+    "prenom" : "Mehdi",
+    "dateNaissance" : "2007-10-27",
+    "nationalite" : "Belge",
+    "dateDelivrance" : "2021-03-23",
+    "dateExpiration" : "2031-03-23"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Mehdi DUBOIS",
+    "adresse" : {
+      "rue" : "48 Impasse Pierre Charron",
+      "codePostal" : "21000",
+      "ville" : "Dijon",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-09-30",
+    "montantTtc" : "67,95 €"
+  }
+}, {
+  "dossierId" : "D012",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "FHBLCYGYG",
+    "nom" : "GARNIER",
+    "prenom" : "Fatima",
+    "dateNaissance" : "1977-09-14",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2024-09-23",
+    "dateExpiration" : "2034-09-23"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Fatima GARNIER",
+    "adresse" : {
+      "rue" : "42 Quai de la Huchette",
+      "codePostal" : "49000",
+      "ville" : "Angers",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-23",
+    "montantTtc" : "56,81 €"
+  }
+}, {
+  "dossierId" : "D013",
+  "anomalies" : [ "JUSTIFICATIF_TROP_ANCIEN" ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "YL24J706Y",
+    "nom" : "MICHEL",
+    "prenom" : "Clara",
+    "dateNaissance" : "1990-07-02",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2024-07-27",
+    "dateExpiration" : "2034-07-27"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Électricité Horizon (société fictive)",
+    "titulaire" : "Clara MICHEL",
+    "adresse" : {
+      "rue" : "121 Avenue de la Harpe",
+      "codePostal" : "33000",
+      "ville" : "Bordeaux",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-07-11",
+    "montantTtc" : "144,94 €"
+  }
+}, {
+  "dossierId" : "D014",
+  "anomalies" : [ "NOM_DIFFERENT_SUR_JUSTIFICATIF" ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "MPU95XYJD",
+    "nom" : "PETIT",
+    "prenom" : "Paul",
+    "dateNaissance" : "2000-10-09",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2022-12-29",
+    "dateExpiration" : "2032-12-29"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Emma MERCIER",
+    "adresse" : {
+      "rue" : "73 Rue du Chat-qui-Pêche",
+      "codePostal" : "69003",
+      "ville" : "Lyon",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-09",
+    "montantTtc" : "48,32 €"
+  }
+}, {
+  "dossierId" : "D015",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "PMW7UK65F",
+    "nom" : "VINCENT",
+    "prenom" : "Pierre",
+    "dateNaissance" : "1942-03-11",
+    "nationalite" : "Portugaise",
+    "dateDelivrance" : "2025-10-09",
+    "dateExpiration" : "2035-10-09"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Électricité Horizon (société fictive)",
+    "titulaire" : "Pierre VINCENT",
+    "adresse" : {
+      "rue" : "52 Quai Du Sommerard",
+      "codePostal" : "35000",
+      "ville" : "Rennes",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-20",
+    "montantTtc" : "65,02 €"
+  }
+}, {
+  "dossierId" : "D016",
+  "anomalies" : [ "DATE_NAISSANCE_INCOHERENTE" ],
+  "pieceIdentite" : {
+    "type" : "PASSEPORT",
+    "numero" : "7X54VDYZX",
+    "nom" : "GARCIA",
+    "prenom" : "Paul",
+    "dateNaissance" : "1985-08-31",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2018-07-05",
+    "dateExpiration" : "2028-07-05"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Eau Claire Services (société fictive)",
+    "titulaire" : "Paul GARCIA",
+    "adresse" : {
+      "rue" : "42 Quai d'Alésia",
+      "codePostal" : "49000",
+      "ville" : "Angers",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-11-13",
+    "montantTtc" : "60,29 €"
+  }
+}, {
+  "dossierId" : "D017",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "0G1VGZR34",
+    "nom" : "RICHARD",
+    "prenom" : "Sophie",
+    "dateNaissance" : "1984-02-21",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2017-12-21",
+    "dateExpiration" : "2027-12-21"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Eau Claire Services (société fictive)",
+    "titulaire" : "Sophie RICHARD",
+    "adresse" : {
+      "rue" : "124 Boulevard des Saussaies",
+      "codePostal" : "06000",
+      "ville" : "Nice",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-09-21",
+    "montantTtc" : "62,95 €"
+  }
+}, {
+  "dossierId" : "D018",
+  "anomalies" : [ "PIECE_EXPIREE" ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "BTXF1NACB",
+    "nom" : "BOYER",
+    "prenom" : "Amine",
+    "dateNaissance" : "2001-05-10",
+    "nationalite" : "Française",
+    "dateDelivrance" : "2016-11-16",
+    "dateExpiration" : "2026-11-16"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Eau Claire Services (société fictive)",
+    "titulaire" : "Amine BOYER",
+    "adresse" : {
+      "rue" : "65 Rue de Tilsitt",
+      "codePostal" : "31000",
+      "ville" : "Toulouse",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-09-21",
+    "montantTtc" : "149,09 €"
+  }
+}, {
+  "dossierId" : "D019",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "V1K7TLWCS",
+    "nom" : "BERNARD",
+    "prenom" : "Mehdi",
+    "dateNaissance" : "1947-05-07",
+    "nationalite" : "Portugaise",
+    "dateDelivrance" : "2024-03-13",
+    "dateExpiration" : "2034-03-13"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "Électricité Horizon (société fictive)",
+    "titulaire" : "Mehdi BERNARD",
+    "adresse" : {
+      "rue" : "95 Boulevard d'Argenteuil",
+      "codePostal" : "13006",
+      "ville" : "Marseille",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-10-04",
+    "montantTtc" : "160,87 €"
+  }
+}, {
+  "dossierId" : "D020",
+  "anomalies" : [ ],
+  "pieceIdentite" : {
+    "type" : "CARTE_IDENTITE",
+    "numero" : "09FZZ541E",
+    "nom" : "MOREL",
+    "prenom" : "Léa",
+    "dateNaissance" : "1955-07-19",
+    "nationalite" : "Italienne",
+    "dateDelivrance" : "2020-10-10",
+    "dateExpiration" : "2030-10-10"
+  },
+  "justificatifDomicile" : {
+    "emetteur" : "FibraNet Télécom (société fictive)",
+    "titulaire" : "Léa MOREL",
+    "adresse" : {
+      "rue" : "68 Rue Montorgueil",
+      "codePostal" : "34000",
+      "ville" : "Montpellier",
+      "pays" : "France"
+    },
+    "dateEmission" : "2026-09-28",
+    "montantTtc" : "179,64 €"
+  }
+} ]

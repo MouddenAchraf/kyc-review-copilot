@@ -1,0 +1,16 @@
+{
+  "nom" : "GARNIER",
+  "prenom" : "Fatima",
+  "dateNaissance" : "1977-09-14",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "42 Quai de la Huchette",
+    "codePostal" : "49000",
+    "ville" : "Angers",
+    "pays" : "France"
+  },
+  "profession" : "Artisan boulanger",
+  "revenusAnnuelsEuros" : 25700,
+  "origineDesFonds" : "Épargne personnelle",
+  "personnePolitiquementExposee" : false
+}

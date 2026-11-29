@@ -1,0 +1,16 @@
+{
+  "nom" : "RICHARD",
+  "prenom" : "Sophie",
+  "dateNaissance" : "1984-02-21",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "124 Boulevard des Saussaies",
+    "codePostal" : "06000",
+    "ville" : "Nice",
+    "pays" : "France"
+  },
+  "profession" : "Infirmier",
+  "revenusAnnuelsEuros" : 30400,
+  "origineDesFonds" : "Pension de retraite",
+  "personnePolitiquementExposee" : false
+}

@@ -1,0 +1,16 @@
+{
+  "nom" : "GARCIA",
+  "prenom" : "Paul",
+  "dateNaissance" : "1983-07-23",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "42 Quai d'Alésia",
+    "codePostal" : "49000",
+    "ville" : "Angers",
+    "pays" : "France"
+  },
+  "profession" : "Commercial",
+  "revenusAnnuelsEuros" : 44300,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

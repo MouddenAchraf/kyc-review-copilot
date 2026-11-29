@@ -1,0 +1,16 @@
+{
+  "nom" : "THOMAS",
+  "prenom" : "Nathan",
+  "dateNaissance" : "1980-07-22",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "73 Impasse de Vaugirard",
+    "codePostal" : "59000",
+    "ville" : "Lille",
+    "pays" : "France"
+  },
+  "profession" : "Étudiant",
+  "revenusAnnuelsEuros" : 260000,
+  "origineDesFonds" : "Autre (non précisé)",
+  "personnePolitiquementExposee" : false
+}

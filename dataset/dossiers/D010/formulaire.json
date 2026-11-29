@@ -1,0 +1,16 @@
+{
+  "nom" : "MARTIN",
+  "prenom" : "Julien",
+  "dateNaissance" : "1965-06-29",
+  "nationalite" : "Marocaine",
+  "adresse" : {
+    "rue" : "127 Boulevard de la Huchette",
+    "codePostal" : "34000",
+    "ville" : "Montpellier",
+    "pays" : "France"
+  },
+  "profession" : "Développeur informatique",
+  "revenusAnnuelsEuros" : 39700,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

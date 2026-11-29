@@ -1,0 +1,16 @@
+{
+  "nom" : "BOYER",
+  "prenom" : "Amine",
+  "dateNaissance" : "2001-05-10",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "65 Rue de Tilsitt",
+    "codePostal" : "31000",
+    "ville" : "Toulouse",
+    "pays" : "France"
+  },
+  "profession" : "Infirmier",
+  "revenusAnnuelsEuros" : 41800,
+  "origineDesFonds" : "Épargne personnelle",
+  "personnePolitiquementExposee" : false
+}

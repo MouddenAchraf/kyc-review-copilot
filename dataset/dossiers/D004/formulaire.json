@@ -1,0 +1,16 @@
+{
+  "nom" : "BENALI",
+  "prenom" : "Lucas",
+  "dateNaissance" : "1968-10-29",
+  "nationalite" : "Italienne",
+  "adresse" : {
+    "rue" : "27 Quai du Dahomey",
+    "codePostal" : "34000",
+    "ville" : "Montpellier",
+    "pays" : "France"
+  },
+  "profession" : "Médecin généraliste",
+  "revenusAnnuelsEuros" : 131400,
+  "origineDesFonds" : "Épargne personnelle",
+  "personnePolitiquementExposee" : false
+}

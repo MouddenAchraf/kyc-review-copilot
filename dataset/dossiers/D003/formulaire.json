@@ -1,0 +1,16 @@
+{
+  "nom" : "FRANCOIS",
+  "prenom" : "Nathan",
+  "dateNaissance" : "1973-06-14",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "121 Quai Charlemagne",
+    "codePostal" : "13006",
+    "ville" : "Marseille",
+    "pays" : "France"
+  },
+  "profession" : "Comptable",
+  "revenusAnnuelsEuros" : 38200,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

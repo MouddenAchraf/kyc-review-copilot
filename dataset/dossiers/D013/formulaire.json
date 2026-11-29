@@ -1,0 +1,16 @@
+{
+  "nom" : "MICHEL",
+  "prenom" : "Clara",
+  "dateNaissance" : "1990-07-02",
+  "nationalite" : "Française",
+  "adresse" : {
+    "rue" : "121 Avenue de la Harpe",
+    "codePostal" : "33000",
+    "ville" : "Bordeaux",
+    "pays" : "France"
+  },
+  "profession" : "Enseignant",
+  "revenusAnnuelsEuros" : 34900,
+  "origineDesFonds" : "Salaires",
+  "personnePolitiquementExposee" : false
+}

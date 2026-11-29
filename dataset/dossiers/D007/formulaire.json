@@ -1,0 +1,16 @@
+{
+  "nom" : "SIMON",
+  "prenom" : "Paul",
+  "dateNaissance" : "1994-11-25",
+  "nationalite" : "Portugaise",
+  "adresse" : {
+    "rue" : "52 Impasse d'Argenteuil",
+    "codePostal" : "06000",
+    "ville" : "Nice",
+    "pays" : "France"
+  },
+  "profession" : "Infirmier",
+  "revenusAnnuelsEuros" : 27100,
+  "origineDesFonds" : "Vente d'un bien immobilier",
+  "personnePolitiquementExposee" : false
+}

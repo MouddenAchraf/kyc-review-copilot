@@ -10,3 +10,10 @@ management:
     web:
       exposure:
         include: health,info
+
+kyc:
+  claude:
+    # Modèle et niveau d'effort utilisés pour lire les documents.
+    # Recopier un document est une tâche simple : un effort "low" suffit et coûte moins cher.
+    modele: claude-opus-5-5
+    effort: low

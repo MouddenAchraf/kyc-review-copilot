@@ -17,3 +17,8 @@ kyc:
     # Recopier un document est une tâche simple : un effort "low" suffit et coûte moins cher.
     modele: claude-opus-5-5
     effort: low
+  dataset:
+    chemin: ../dataset
+  # Date à laquelle on "revoit" les dossiers. Fixe pour que le jeu de démonstration
+  # donne toujours le même résultat (une pièce valide aujourd'hui sera expirée dans 5 ans).
+  date-revue: 2026-12-01

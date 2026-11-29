@@ -48,6 +48,31 @@ npm start
 
 La page d'accueil affiche « Back connecté : ok » quand les deux parties communiquent.
 
+## L'extraction avec Claude
+
+Le back envoie la pièce d'identité (image) ou le justificatif (PDF) à Claude, qui répond directement dans un format JSON imposé (*structured outputs*) : pas de texte libre à analyser, pas de champ inventé.
+
+```bash
+# La clé API se met dans une variable d'environnement, jamais dans le code
+export ANTHROPIC_API_KEY=sk-ant-...
+
+cd backend
+./mvnw spring-boot:run
+
+# Dans un autre terminal
+curl -F fichier=@../dataset/dossiers/D018/piece-identite.png http://localhost:8080/api/extraction/piece-identite
+curl -F fichier=@../dataset/dossiers/D018/justificatif-domicile.pdf http://localhost:8080/api/extraction/justificatif
+```
+
+### Mesurer la précision
+
+```bash
+cd backend
+./mvnw compile exec:java -Dexec.mainClass=dev.kyccopilot.extraction.EvaluationExtractionCli
+```
+
+Lance l'extraction sur les 20 dossiers (environ 40 appels à l'API), compare chaque champ à la vérité terrain et écrit un rapport dans `evaluations/`.
+
 ## Les données
 
 Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs générés par le code (`backend/src/main/java/dev/kyccopilot/dataset`). Certains contiennent volontairement une anomalie, et `verite-terrain.json` donne la bonne réponse pour chacun : c'est ce qui permettra de **mesurer** la qualité de l'assistant, au lieu de juste le croire.
@@ -56,7 +81,7 @@ Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs généré
 
 - [x] Étape 0 : squelette (back Spring Boot, front Angular)
 - [x] Étape 1 : générateur de dossiers fictifs (avec anomalies volontaires) et modèle de données
-- [ ] Étape 2 : extraction avec Claude
+- [x] Étape 2 : extraction avec Claude, et évaluation de sa précision
 - [ ] Étape 3 : contrôles de cohérence et scoring
 - [ ] Étape 4 : synthèse et écran de revue
 - [ ] Étape 5 : RAG réglementaire LCB-FT

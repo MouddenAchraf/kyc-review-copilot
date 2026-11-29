@@ -21,6 +21,7 @@
         <java.version>21</java.version>
         <datafaker.version>2.7.0</datafaker.version>
         <pdfbox.version>3.0.7</pdfbox.version>
+        <anthropic.version>3.6.0</anthropic.version>
     </properties>
 
     <dependencies>
@@ -36,6 +37,13 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        <!-- SDK Java officiel de Claude -->
+        <dependency>
+            <groupId>com.anthropic</groupId>
+            <artifactId>anthropic-java</artifactId>
+            <version>${anthropic.version}</version>
+        </dependency>
+
         <!-- Générateur de dossiers fictifs -->
         <dependency>
             <groupId>net.datafaker</groupId>

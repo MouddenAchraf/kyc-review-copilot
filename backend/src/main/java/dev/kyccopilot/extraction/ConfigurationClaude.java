@@ -1,5 +1,6 @@
 package dev.kyccopilot.extraction;
 
+import java.nio.file.Path;
 import java.util.Locale;
 import java.util.function.Supplier;
 
@@ -20,10 +21,26 @@ public class ConfigurationClaude {
      */
     @Bean
     public ExtracteurDocuments extracteurDocuments(
+            @Value("${kyc.extraction.mode}") String mode,
             @Value("${kyc.claude.modele}") String modele,
-            @Value("${kyc.claude.effort}") String effort) {
+            @Value("${kyc.claude.effort}") String effort,
+            @Value("${kyc.dataset.chemin}") String dataset) {
+        if ("demo".equalsIgnoreCase(mode)) {
+            return new ExtracteurVeriteTerrain(Path.of(dataset));
+        }
         return new ExtracteurClaude(clientParesseux(), modele,
                 BetaOutputConfig.Effort.of(effort.toLowerCase(Locale.ROOT)));
+    }
+
+    /** Pour que le front sache s'il affiche une lecture par l'IA ou le mode démo. */
+    @Bean
+    public ModeExtraction modeExtraction(@Value("${kyc.extraction.mode}") String mode,
+            @Value("${kyc.claude.modele}") String modele) {
+        return "demo".equalsIgnoreCase(mode) ? new ModeExtraction("demo", "vérité terrain (sans IA)")
+                : new ModeExtraction("claude", modele);
+    }
+
+    public record ModeExtraction(String mode, String description) {
     }
 
     static Supplier<AnthropicClient> clientParesseux() {

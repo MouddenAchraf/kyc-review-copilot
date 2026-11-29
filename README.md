@@ -7,6 +7,8 @@ Assistant IA d'aide à la revue de dossiers KYC (Know Your Customer), construit 
 
 > ⚠️ Projet de démonstration. **Toutes les données sont fictives** : aucune vraie personne, aucune donnée d'un établissement réel.
 
+![Écran de revue d'un dossier](docs/ecran-revue.png)
+
 ## Le problème
 
 Un analyste KYC passe beaucoup de temps à relire des pièces d'identité et des justificatifs, à vérifier qu'ils sont cohérents entre eux, puis à rédiger une synthèse. Ce projet automatise la partie répétitive, et **l'analyste garde toujours la décision finale**.
@@ -46,7 +48,13 @@ npm install
 npm start
 ```
 
-La page d'accueil affiche « Back connecté : ok » quand les deux parties communiquent.
+Ouvre http://localhost:4200 et choisis un dossier.
+
+**Sans clé API** (pour une démo hors ligne ou pour travailler sur le front), lance le back en mode démo : les documents ne sont pas lus par l'IA mais remplacés par la vérité terrain, et l'écran l'affiche clairement.
+
+```bash
+KYC_EXTRACTION_MODE=demo ./mvnw spring-boot:run
+```
 
 ## L'extraction avec Claude
 
@@ -107,7 +115,8 @@ Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs généré
 - [x] Étape 1 : générateur de dossiers fictifs (avec anomalies volontaires) et modèle de données
 - [x] Étape 2 : extraction avec Claude, et évaluation de sa précision
 - [x] Étape 3 : contrôles de cohérence et scoring
-- [ ] Étape 4 : synthèse et écran de revue
+- [x] Étape 4 : écran de revue Angular
+- [ ] Étape 4 bis : synthèse rédigée par Claude pour l'analyste
 - [ ] Étape 5 : RAG réglementaire LCB-FT
 - [ ] Étape 6 : evals, documentation et démo
 

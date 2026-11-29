@@ -1,0 +1,56 @@
+h1 { margin: 0.25rem 0 1rem; font-size: 1.5rem; }
+
+.erreur { border-color: var(--eleve); background: var(--eleve-fond); }
+
+.synthese {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: flex-end;
+}
+.etiquette { color: var(--texte-doux); font-size: 0.85rem; margin-bottom: 0.25rem; }
+.badge.grand { font-size: 1rem; padding: 0.3rem 0.9rem; }
+.points { margin-left: 0.5rem; color: var(--texte-doux); }
+
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  .colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+
+.alerte {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+.alerte:last-child { border-bottom: none; }
+.preuve { color: var(--texte-doux); font-size: 0.88rem; }
+
+td.ecart { background: var(--eleve-fond); color: var(--eleve); font-weight: 600; }
+.nombre { text-align: right; white-space: nowrap; }
+
+.piece { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--bordure); }
+
+.choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.choix button.selectionne { border-color: var(--accent); background: #e8f0fa; font-weight: 600; }
+
+label { display: block; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.obligatoire { color: var(--eleve); }
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; }
+.historique { list-style: none; padding: 0; margin: 0; }
+.historique li { padding: 0.4rem 0; border-bottom: 1px solid var(--bordure); }
+.historique small { margin-left: 0.5rem; color: var(--texte-doux); }

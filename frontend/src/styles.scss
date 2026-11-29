@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --fond: #f6f7f9;
+  --surface: #ffffff;
+  --texte: #1c2430;
+  --texte-doux: #5b6676;
+  --bordure: #dde2e8;
+  --accent: #24548c;
+  --ok: #1e6b34;
+  --ok-fond: #e6f4ea;
+  --moyen: #8a5a00;
+  --moyen-fond: #fff4d6;
+  --eleve: #9b1c1c;
+  --eleve-fond: #fdecea;
+  --rayon: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.carte h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.FAIBLE, .badge.VALIDER, .badge.INFO { background: var(--ok-fond); color: var(--ok); }
+.badge.MOYEN, .badge.DEMANDER_UN_COMPLEMENT, .badge.MAJEURE { background: var(--moyen-fond); color: var(--moyen); }
+.badge.ELEVE, .badge.ESCALADER, .badge.CRITIQUE { background: var(--eleve-fond); color: var(--eleve); }
+.badge.neutre { background: #eef1f5; color: var(--texte-doux); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--texte-doux); font-weight: 600; }
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  cursor: pointer;
+}
+button.principal { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.tableau-defilant { overflow-x: auto; }

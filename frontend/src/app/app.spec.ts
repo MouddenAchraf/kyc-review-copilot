@@ -1,29 +1,28 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
   });
 
-  it('affiche le titre', async () => {
+  it('affiche clairement le mode démo', async () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('KYC Review Copilot');
-  });
-
-  it('affiche le statut du back quand le ping répond', async () => {
-    const fixture = TestBed.createComponent(App);
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/ping').flush({ status: 'ok', app: 'kyc-review-copilot' });
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/dossiers/mode-extraction')
+      .flush({ mode: 'demo', description: 'vérité terrain (sans IA)' });
     fixture.detectChanges();
     await fixture.whenStable();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Back connecté : ok');
+    const texte = (fixture.nativeElement as HTMLElement).textContent;
+    expect(texte).toContain('KYC Review Copilot');
+    expect(texte).toContain('Mode démo (sans IA)');
+    expect(texte).toContain('données sont fictives');
   });
 });

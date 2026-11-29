@@ -54,3 +54,7 @@ La page d'accueil affiche « Back connecté : ok » quand les deux parties commu
 - [ ] Étape 4 : synthèse et écran de revue
 - [ ] Étape 5 : RAG réglementaire LCB-FT
 - [ ] Étape 6 : evals, documentation et démo
+
+## Licence
+
+Aucune licence pour l'instant : le code est visible, mais tous droits sont réservés à l'auteur.

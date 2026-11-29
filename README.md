@@ -73,6 +73,30 @@ cd backend
 
 Lance l'extraction sur les 20 dossiers (environ 40 appels à l'API), compare chaque champ à la vérité terrain et écrit un rapport dans `evaluations/`.
 
+## Contrôles et score de risque
+
+Une fois les documents lus par Claude, **ce sont des règles Java qui décident** (`backend/.../controle`) :
+
+| Contrôle | Gravité |
+|---|---|
+| Pièce d'identité expirée | Majeure |
+| Nom ou prénom différent entre la pièce et le formulaire | Critique |
+| Titulaire du justificatif différent du client | Critique |
+| Adresse du justificatif différente de l'adresse déclarée | Majeure |
+| Justificatif de plus de 3 mois | Majeure |
+| Date de naissance incohérente | Critique |
+| Revenus peu plausibles pour la profession | Critique |
+| Information illisible sur un document | Majeure |
+
+Chaque alerte cite les valeurs comparées (« preuve »). Le score additionne des facteurs explicites (alertes, statut PPE, origine des fonds) et propose **valider**, **demander un complément** ou **escalader**. La nationalité n'entre volontairement pas dans le score. La décision finale reste à l'analyste.
+
+Sur les dossiers générés (20, puis 2 × 200), avec une extraction parfaite, les contrôles retrouvent **exactement** les anomalies attendues : aucune ratée, aucun faux positif (`ControlesSurDatasetTest`).
+
+```bash
+curl http://localhost:8080/api/dossiers                    # liste des dossiers de démo
+curl -X POST http://localhost:8080/api/dossiers/D018/analyse  # extraction + contrôles + score
+```
+
 ## Les données
 
 Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs générés par le code (`backend/src/main/java/dev/kyccopilot/dataset`). Certains contiennent volontairement une anomalie, et `verite-terrain.json` donne la bonne réponse pour chacun : c'est ce qui permettra de **mesurer** la qualité de l'assistant, au lieu de juste le croire.
@@ -82,7 +106,7 @@ Le dossier [`dataset/`](dataset/) contient 20 dossiers clients fictifs généré
 - [x] Étape 0 : squelette (back Spring Boot, front Angular)
 - [x] Étape 1 : générateur de dossiers fictifs (avec anomalies volontaires) et modèle de données
 - [x] Étape 2 : extraction avec Claude, et évaluation de sa précision
-- [ ] Étape 3 : contrôles de cohérence et scoring
+- [x] Étape 3 : contrôles de cohérence et scoring
 - [ ] Étape 4 : synthèse et écran de revue
 - [ ] Étape 5 : RAG réglementaire LCB-FT
 - [ ] Étape 6 : evals, documentation et démo

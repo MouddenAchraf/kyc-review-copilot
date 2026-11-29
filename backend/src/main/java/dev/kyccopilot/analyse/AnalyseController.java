@@ -50,13 +50,13 @@ public class AnalyseController {
 
     @GetMapping("/{id}/documents/piece-identite")
     public ResponseEntity<byte[]> pieceIdentite(@PathVariable String id) {
-        return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(service.document(id, "piece-identite.png"));
+        return ResponseEntity.ok().contentType(MediaType.IMAGE_PNG).body(service.document(id, ServiceAnalyse.Document.PIECE_IDENTITE));
     }
 
     @GetMapping("/{id}/documents/justificatif-domicile")
     public ResponseEntity<byte[]> justificatif(@PathVariable String id) {
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_PDF)
-                .body(service.document(id, "justificatif-domicile.pdf"));
+                .body(service.document(id, ServiceAnalyse.Document.JUSTIFICATIF_DOMICILE));
     }
 
     public record DemandeDecision(@NotNull Recommandation decision, @Size(max = 2000) String commentaire,

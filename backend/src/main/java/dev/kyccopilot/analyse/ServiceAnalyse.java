@@ -62,10 +62,22 @@ public class ServiceAnalyse {
         }
     }
 
+    /** Les seuls fichiers qu'on accepte de renvoyer : jamais un nom venant de la requête. */
+    public enum Document {
+        PIECE_IDENTITE("piece-identite.png"),
+        JUSTIFICATIF_DOMICILE("justificatif-domicile.pdf");
+
+        private final String fichier;
+
+        Document(String fichier) {
+            this.fichier = fichier;
+        }
+    }
+
     /** Renvoie le contenu d'un document du dossier (pour l'afficher à côté des données extraites). */
-    public byte[] document(String dossierId, String fichier) {
+    public byte[] document(String dossierId, Document document) {
         try {
-            return Files.readAllBytes(repertoire(dossierId).resolve(fichier));
+            return Files.readAllBytes(repertoire(dossierId).resolve(document.fichier));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -86,11 +98,20 @@ public class ServiceAnalyse {
         }
     }
 
+    /**
+     * Deux protections contre la traversée de chemin ("../../etc") :
+     * le format de l'identifiant, puis la vérification que le chemin final reste
+     * bien dans le répertoire des dossiers.
+     */
     private Path repertoire(String dossierId) {
-        if (dossierId == null || !ID_VALIDE.matcher(dossierId).matches()
-                || !Files.isDirectory(dossiers.resolve(dossierId))) {
+        if (dossierId == null || !ID_VALIDE.matcher(dossierId).matches()) {
             throw new DossierInconnuException(dossierId);
         }
-        return dossiers.resolve(dossierId);
+        Path base = dossiers.toAbsolutePath().normalize();
+        Path rep = base.resolve(dossierId).normalize();
+        if (!rep.startsWith(base) || !Files.isDirectory(rep)) {
+            throw new DossierInconnuException(dossierId);
+        }
+        return rep;
     }
 }
